@@ -1,2 +1,17 @@
+# Datasets are not versioned in this repository (toolbox only).
+dataset/
+datasets/
 data/
 misc/
+out/
+*.jsonl
+*.ndjson
+*.csv
+*.tsv
+*.parquet
+*.txt
+!**/testdata/**
+
+# Build
+/bin/
+/go-safe-dataset
