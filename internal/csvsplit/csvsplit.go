@@ -234,7 +234,7 @@ func Stream(ctx context.Context, opts Options) (*Source, error) {
 	if hasHeader {
 		if _, err := r.Read(); err != nil {
 			f.Close()
-			return nil, fmt.Errorf("relecture en-tête: %w", err)
+			return nil, fmt.Errorf("re-reading header: %w", err)
 		}
 	}
 
@@ -258,7 +258,7 @@ func Stream(ctx context.Context, opts Options) (*Source, error) {
 				return
 			}
 			if err != nil {
-				errCh <- fmt.Errorf("ligne %d: %w", line+1, err)
+				errCh <- fmt.Errorf("line %d: %w", line+1, err)
 				return
 			}
 			line++

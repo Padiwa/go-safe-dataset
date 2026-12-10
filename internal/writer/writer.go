@@ -44,7 +44,7 @@ type FanOut struct {
 
 func NewFanOut(outputDir, baseName string, format Format, force bool) (*FanOut, error) {
 	if err := os.MkdirAll(outputDir, 0o755); err != nil {
-		return nil, fmt.Errorf("création %s: %w", outputDir, err)
+		return nil, fmt.Errorf("creating %s: %w", outputDir, err)
 	}
 	return &FanOut{
 		OutputDir:  outputDir,
@@ -77,7 +77,7 @@ func (f *FanOut) ensure(lang string, header []string) error {
 	p := f.path(lang)
 	if !f.Force {
 		if _, err := os.Stat(p); err == nil {
-			return fmt.Errorf("fichier de sortie existant: %s (utiliser -force)", p)
+			return fmt.Errorf("output file already exists: %s (use -force)", p)
 		}
 	}
 	tmp := p + ".tmp"
@@ -133,7 +133,7 @@ func (f *FanOut) WriteJSONL(obj map[string]json.RawMessage, order []string, lang
 	if !f.Force {
 		if !f.opened[lang] {
 			if _, err := os.Stat(p); err == nil {
-				return fmt.Errorf("fichier de sortie existant: %s (utiliser -force)", p)
+				return fmt.Errorf("output file already exists: %s (use -force)", p)
 			}
 		}
 	}
@@ -230,7 +230,7 @@ func (f *FanOut) Close() error {
 		}
 	}
 	if len(errs) > 0 {
-		return fmt.Errorf("fermeture: %s", strings.Join(errs, "; "))
+		return fmt.Errorf("closing: %s", strings.Join(errs, "; "))
 	}
 	return nil
 }

@@ -19,7 +19,7 @@ func Expand(patterns []string) ([]string, error) {
 		}
 		if !hasMeta(pattern) {
 			if _, err := os.Stat(pattern); err != nil {
-				return nil, fmt.Errorf("fichier introuvable: %s", pattern)
+				return nil, fmt.Errorf("file not found: %s", pattern)
 			}
 			abs, err := filepath.Abs(pattern)
 			if err != nil {
@@ -33,10 +33,10 @@ func Expand(patterns []string) ([]string, error) {
 		}
 		matches, err := filepath.Glob(pattern)
 		if err != nil {
-			return nil, fmt.Errorf("glob invalide %s: %w", pattern, err)
+			return nil, fmt.Errorf("invalid glob %s: %w", pattern, err)
 		}
 		if len(matches) == 0 {
-			return nil, fmt.Errorf("aucune correspondance pour %s", pattern)
+			return nil, fmt.Errorf("no match for %s", pattern)
 		}
 		for _, m := range matches {
 			info, err := os.Stat(m)

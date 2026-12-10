@@ -67,7 +67,7 @@ func Stream(ctx context.Context, opts Options) (*Source, error) {
 		var obj map[string]json.RawMessage
 		if err := json.Unmarshal(raw, &obj); err != nil {
 			f.Close()
-			return nil, fmt.Errorf("ligne %d json: %w", rowCount+1, err)
+			return nil, fmt.Errorf("line %d: invalid JSON: %w", rowCount+1, err)
 		}
 		rowCount++
 		if rowCount <= limit {
@@ -110,7 +110,7 @@ func Stream(ctx context.Context, opts Options) (*Source, error) {
 
 	if len(headers) == 0 {
 		f.Close()
-		return nil, fmt.Errorf("aucun objet détecté dans %s", opts.Path)
+		return nil, fmt.Errorf("no JSON object found in %s", opts.Path)
 	}
 
 	fs := make([]identify.FieldSample, len(headers))
@@ -146,7 +146,7 @@ func Stream(ctx context.Context, opts Options) (*Source, error) {
 			}
 			var obj map[string]json.RawMessage
 			if err := json.Unmarshal(b, &obj); err != nil {
-				errCh <- fmt.Errorf("ligne %d json: %w", line, err)
+				errCh <- fmt.Errorf("line %d: invalid JSON: %w", line, err)
 				return
 			}
 			keys := make([]string, 0, len(obj))

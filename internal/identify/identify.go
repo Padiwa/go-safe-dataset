@@ -79,7 +79,7 @@ type UnknownFieldError struct {
 }
 
 func (e *UnknownFieldError) Error() string {
-	return fmt.Sprintf("champ texte %q introuvable (disponibles: %s)", e.Field, strings.Join(e.Available, ", "))
+	return fmt.Sprintf("text field %q not found (available: %s)", e.Field, strings.Join(e.Available, ", "))
 }
 
 type NoTextFieldError struct {
@@ -87,10 +87,10 @@ type NoTextFieldError struct {
 }
 
 func (e *NoTextFieldError) Error() string {
-	return fmt.Sprintf("impossible d'inférer un champ texte parmi: %s", strings.Join(e.Available, ", "))
+	return fmt.Sprintf("cannot infer a text field among: %s", strings.Join(e.Available, ", "))
 }
 
-var ErrNoFields = fmt.Errorf("aucun champ détecté dans l'échantillon")
+var ErrNoFields = fmt.Errorf("no field found in the sample")
 
 func normalize(s string) string {
 	var b strings.Builder
